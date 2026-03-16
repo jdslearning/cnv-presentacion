@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comunicación No Violenta — Presentación Interactiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #F5F0E8;
+  --warm-white: #FDFBF7;
+  --terracotta: #C4654A;
+  --terracotta-light: #D4836C;
+  --sage: #7A8B6F;
+  --sage-light: #A3B396;
+  --deep-brown: #3D2B1F;
+  --soft-brown: #6B5344;
+  --sand: #D4C5A9;
+  --blush: #E8C4B8;
+  --ocean: #5B7B8A;
+  --lavender: #9B8EB4;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--deep-brown);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ======================== TEXTURE OVERLAY ======================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ======================== PRESENTATION CONTAINER ======================== */
+.presentation {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ======================== SLIDES ======================== */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.8s;
+  padding: 2rem 3rem 5rem;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0s;
+}
+
+.slide-inner {
+  width: 100%;
+  max-width: 1200px;
+  max-height: 100%;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ======================== SLIDE 0 — COVER ======================== */
+.slide-cover {
+  background: linear-gradient(135deg, var(--deep-brown) 0%, #2A1F17 40%, #4A3328 100%);
+  color: var(--cream);
+  text-align: center;
+  flex-direction: column;
+}
+
+.cover-decoration {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 101, 74, 0.15);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.cover-decoration:nth-child(2) {
+  width: 600px;
+  height: 600px;
+  animation-delay: -2s;
+  border-color: rgba(122, 139, 111, 0.1);
+}
+
+.cover-decoration:nth-child(3) {
+  width: 700px;
+  height: 700px;
+  animation-delay: -4s;
+  border-color: rgba(212, 197, 169, 0.08);
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 2rem;
+}
+
+.cover-eyebrow {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--terracotta-light);
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.slide.active .cover-eyebrow {
+  animation: fadeInUp 0.8s 0.3s forwards;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.slide.active .cover-title {
+  animation: fadeInUp 1s 0.5s forwards;
+}
+
+.cover-title em {
+  font-style: italic;
+  color: var(--terracotta-light);
+}
+
+.cover-subtitle {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.15rem;
+  color: var(--sand);
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.slide.active .cover-subtitle {
+  animation: fadeInUp 0.8s 0.8s forwards;
+}
+
+.cover-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  border: 1px solid var(--terracotta);
+  color: var(--cream);
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.4s;
+  opacity: 0;
+}
+
+.slide.active .cover-start {
+  animation: fadeInUp 0.8s 1.1s forwards;
+}
+
+.cover-start:hover {
+  background: var(--terracotta);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(196, 101, 74, 0.3);
+}
+
+.cover-start svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.3s;
+}
+
+.cover-start:hover svg {
+  transform: translateX(4px);
+}
+
+/* ======================== SLIDE 1 — QUE ES CNV ======================== */
+.slide-intro {
+  background: var(--warm-white);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.intro-left .section-number {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 300;
+  color: var(--sand);
+  line-height: 1;
+  opacity: 0;
+}
+
+.slide.active .intro-left .section-number {
+  animation: fadeInUp 0.6s 0.2s forwards;
+}
+
+.intro-left h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.15;
+  margin-top: -1rem;
+  opacity: 0;
+}
+
+.slide.active .intro-left h2 {
+  animation: fadeInUp 0.8s 0.4s forwards;
+}
+
+.intro-left h2 em {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+.intro-right {
+  opacity: 0;
+}
+
+.slide.active .intro-right {
+  animation: fadeInUp 0.8s 0.6s forwards;
+}
+
+.intro-right .quote-block {
+  background: var(--cream);
+  padding: 2.5rem;
+  border-left: 3px solid var(--terracotta);
+  margin-bottom: 2rem;
+}
+
+.quote-block p {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--soft-brown);
+}
+
+.quote-block cite {
+  display: block;
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.intro-right .body-text {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--soft-brown);
+  font-weight: 300;
+}
+
+/* ======================== SLIDE 2 — FOUR COMPONENTS ======================== */
+.slide-components {
+  background: linear-gradient(160deg, #F7F3EC 0%, #EDE7DB 100%);
+}
+
+.components-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.components-header .section-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sage);
+  background: rgba(122, 139, 111, 0.1);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+}
+
+.slide.active .components-header .section-tag {
+  animation: fadeInUp 0.6s 0.2s forwards;
+}
+
+.components-header h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  opacity: 0;
+}
+
+.slide.active .components-header h2 {
+  animation: fadeInUp 0.8s 0.4s forwards;
+}
+
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.component-card {
+  background: var(--warm-white);
+  padding: 1.5rem 1.25rem;
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.slide.active .component-card:nth-child(1) { animation: fadeInUp 0.6s 0.5s forwards; }
+.slide.active .component-card:nth-child(2) { animation: fadeInUp 0.6s 0.65s forwards; }
+.slide.active .component-card:nth-child(3) { animation: fadeInUp 0.6s 0.8s forwards; }
+.slide.active .component-card:nth-child(4) { animation: fadeInUp 0.6s 0.95s forwards; }
+
+.component-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.component-card:hover::before,
+.component-card.expanded::before {
+  transform: scaleX(1);
+}
+
+.component-card:nth-child(1)::before { background: var(--terracotta); }
+.component-card:nth-child(2)::before { background: var(--ocean); }
+.component-card:nth-child(3)::before { background: var(--sage); }
+.component-card:nth-child(4)::before { background: var(--lavender); }
+
+.component-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(61, 43, 31, 0.08);
+}
+
+.card-step {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  transition: color 0.3s;
+}
+
+.component-card:nth-child(1) .card-step { color: var(--terracotta); }
+.component-card:nth-child(2) .card-step { color: var(--ocean); }
+.component-card:nth-child(3) .card-step { color: var(--sage); }
+.component-card:nth-child(4) .card-step { color: var(--lavender); }
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.card-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.card-summary {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--soft-brown);
+  font-weight: 300;
+}
+
+.card-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), margin 0.5s;
+}
+
+.component-card.expanded .card-detail {
+  max-height: 300px;
+  margin-top: 1rem;
+}
+
+.card-detail-inner {
+  padding-top: 1rem;
+  border-top: 1px solid var(--sand);
+}
+
+.card-example {
+  background: var(--cream);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.card-example .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--sage);
+  margin-bottom: 0.35rem;
+}
+
+.card-example .wrong {
+  color: var(--terracotta);
+  font-size: 0.85rem;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.card-example .right {
+  color: var(--sage);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+/* ======================== SLIDE 3 — INTERACTIVE PRACTICE ======================== */
+.slide-practice {
+  background: linear-gradient(135deg, var(--deep-brown) 0%, #2A1F17 100%);
+  color: var(--cream);
+}
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.practice-left h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  margin-bottom: 1rem;
+  opacity: 0;
+}
+
+.slide.active .practice-left h2 {
+  animation: fadeInUp 0.8s 0.3s forwards;
+}
+
+.practice-left .practice-desc {
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--sand);
+  margin-bottom: 2rem;
+  opacity: 0;
+}
+
+.slide.active .practice-left .practice-desc {
+  animation: fadeInUp 0.8s 0.5s forwards;
+}
+
+.practice-scenario {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 1rem;
+  padding: 2rem;
+  opacity: 0;
+}
+
+.slide.active .practice-scenario {
+  animation: fadeInUp 0.8s 0.7s forwards;
+}
+
+.scenario-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--terracotta-light);
+  margin-bottom: 1rem;
+}
+
+.scenario-text {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--blush);
+}
+
+.practice-right {
+  opacity: 0;
+}
+
+.slide.active .practice-right {
+  animation: fadeInUp 0.8s 0.5s forwards;
+}
+
+.practice-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.practice-step {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.4s;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.practice-step:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.practice-step.revealed {
+  border-color: rgba(196, 101, 74, 0.3);
+  background: rgba(196, 101, 74, 0.08);
+}
+
+.step-num {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--terracotta-light);
+  min-width: 2rem;
+}
+
+.step-content h4 {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: 0.25rem;
+}
+
+.step-content .step-answer {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--cream);
+  font-weight: 300;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s, opacity 0.5s;
+  opacity: 0;
+}
+
+.practice-step.revealed .step-answer {
+  max-height: 100px;
+  opacity: 1;
+}
+
+.step-hint {
+  font-size: 0.75rem;
+  color: rgba(212, 197, 169, 0.5);
+  margin-top: 0.15rem;
+}
+
+.practice-step.revealed .step-hint {
+  display: none;
+}
+
+.practice-nav {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.practice-nav button {
+  padding: 0.6rem 1.5rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 0.5rem;
+}
+
+.practice-nav button:hover {
+  background: rgba(196, 101, 74, 0.2);
+  border-color: var(--terracotta);
+}
+
+/* ======================== SLIDE 4 — CHACAL VS JIRAFA ======================== */
+.slide-metaphor {
+  background: var(--warm-white);
+}
+
+.metaphor-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.metaphor-header .section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ocean);
+  background: rgba(91, 123, 138, 0.1);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+}
+
+.slide.active .metaphor-header .section-tag {
+  animation: fadeInUp 0.6s 0.2s forwards;
+}
+
+.metaphor-header h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  opacity: 0;
+}
+
+.slide.active .metaphor-header h2 {
+  animation: fadeInUp 0.8s 0.4s forwards;
+}
+
+.metaphor-columns {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.metaphor-col {
+  padding: 2rem;
+  border-radius: 1.25rem;
+  opacity: 0;
+}
+
+.slide.active .metaphor-col:first-child { animation: fadeInLeft 0.8s 0.5s forwards; }
+.slide.active .metaphor-col:last-child { animation: fadeInRight 0.8s 0.5s forwards; }
+
+.chacal-col {
+  background: linear-gradient(135deg, #F5E6E1 0%, #EDD5CC 100%);
+  border: 1px solid rgba(196, 101, 74, 0.15);
+}
+
+.jirafa-col {
+  background: linear-gradient(135deg, #E8EDE5 0%, #D8E2D3 100%);
+  border: 1px solid rgba(122, 139, 111, 0.15);
+}
+
+.metaphor-col h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.metaphor-col h3 span.emoji {
+  font-size: 2.2rem;
+}
+
+.chacal-col h3 { color: var(--terracotta); }
+.jirafa-col h3 { color: var(--sage); }
+
+.metaphor-col .col-subtitle {
+  font-size: 0.85rem;
+  color: var(--soft-brown);
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+
+.metaphor-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.metaphor-col ul li {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.chacal-col ul li {
+  background: rgba(196, 101, 74, 0.06);
+}
+
+.chacal-col ul li:hover {
+  background: rgba(196, 101, 74, 0.12);
+}
+
+.jirafa-col ul li {
+  background: rgba(122, 139, 111, 0.06);
+}
+
+.jirafa-col ul li:hover {
+  background: rgba(122, 139, 111, 0.12);
+}
+
+.metaphor-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+}
+
+.slide.active .metaphor-vs {
+  animation: fadeInUp 0.6s 0.7s forwards;
+}
+
+.vs-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--deep-brown);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+/* ======================== SLIDE 5 — TRANSFORM ======================== */
+.slide-transform {
+  background: linear-gradient(160deg, #EDE7DB 0%, #E2D8C6 100%);
+}
+
+.transform-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.transform-header .section-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  background: rgba(155, 142, 180, 0.12);
+  padding: 0.5rem 1.5rem;
+  border-radius: 2rem;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+}
+
+.slide.active .transform-header .section-tag {
+  animation: fadeInUp 0.6s 0.2s forwards;
+}
+
+.transform-header h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3rem);
+  opacity: 0;
+}
+
+.slide.active .transform-header h2 {
+  animation: fadeInUp 0.8s 0.4s forwards;
+}
+
+.transform-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.transform-pair {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  opacity: 0;
+}
+
+.slide.active .transform-pair:nth-child(1) { animation: fadeInUp 0.6s 0.5s forwards; }
+.slide.active .transform-pair:nth-child(2) { animation: fadeInUp 0.6s 0.65s forwards; }
+.slide.active .transform-pair:nth-child(3) { animation: fadeInUp 0.6s 0.8s forwards; }
+.slide.active .transform-pair:nth-child(4) { animation: fadeInUp 0.6s 0.95s forwards; }
+
+.phrase-before {
+  background: rgba(196, 101, 74, 0.08);
+  border: 1px solid rgba(196, 101, 74, 0.12);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  text-align: right;
+}
+
+.phrase-after {
+  background: rgba(122, 139, 111, 0.08);
+  border: 1px solid rgba(122, 139, 111, 0.12);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+}
+
+.phrase-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.phrase-before .phrase-label { color: var(--terracotta); }
+.phrase-after .phrase-label { color: var(--sage); }
+
+.phrase-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--deep-brown);
+}
+
+.transform-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.transform-arrow svg {
+  width: 28px;
+  height: 28px;
+  color: var(--sand);
+}
+
+/* ======================== SLIDE 6 — CLOSING ======================== */
+.slide-closing {
+  background: linear-gradient(135deg, var(--deep-brown) 0%, #2A1F17 40%, #3D2B1F 100%);
+  color: var(--cream);
+  text-align: center;
+}
+
+.closing-content {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.closing-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.45;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+}
+
+.slide.active .closing-quote {
+  animation: fadeInUp 1s 0.3s forwards;
+}
+
+.closing-author {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta-light);
+  margin-bottom: 3rem;
+  opacity: 0;
+}
+
+.slide.active .closing-author {
+  animation: fadeInUp 0.8s 0.6s forwards;
+}
+
+.closing-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--terracotta);
+  margin: 0 auto 3rem;
+  opacity: 0;
+}
+
+.slide.active .closing-divider {
+  animation: fadeInUp 0.6s 0.8s forwards;
+}
+
+.closing-takeaways {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 3rem;
+}
+
+.takeaway {
+  text-align: center;
+  opacity: 0;
+}
+
+.slide.active .takeaway:nth-child(1) { animation: fadeInUp 0.6s 0.9s forwards; }
+.slide.active .takeaway:nth-child(2) { animation: fadeInUp 0.6s 1.05s forwards; }
+.slide.active .takeaway:nth-child(3) { animation: fadeInUp 0.6s 1.2s forwards; }
+
+.takeaway-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.takeaway h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.takeaway p {
+  font-size: 0.8rem;
+  color: var(--sand);
+  font-weight: 300;
+}
+
+.closing-restart {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  background: transparent;
+  border: 1px solid rgba(212, 197, 169, 0.3);
+  color: var(--sand);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  opacity: 0;
+}
+
+.slide.active .closing-restart {
+  animation: fadeInUp 0.6s 1.4s forwards;
+}
+
+.closing-restart:hover {
+  border-color: var(--terracotta);
+  color: var(--cream);
+}
+
+/* ======================== NAVIGATION ======================== */
+.nav-bar {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 100;
+  background: rgba(61, 43, 31, 0.85);
+  backdrop-filter: blur(20px);
+  padding: 0.75rem 1.5rem;
+  border-radius: 3rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--terracotta);
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.nav-btn svg { width: 16px; height: 16px; }
+
+.nav-dots {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s;
+  padding: 0;
+}
+
+.nav-dot.active {
+  background: var(--terracotta);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.nav-dot:hover:not(.active) {
+  background: rgba(255,255,255,0.4);
+}
+
+.nav-counter {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  font-variant-numeric: tabular-nums;
+  min-width: 3ch;
+  text-align: center;
+}
+
+/* ======================== PROGRESS BAR ======================== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--terracotta), var(--sage));
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1000;
+}
+
+/* ======================== KEYBOARD HINT ======================== */
+.keyboard-hint {
+  position: fixed;
+  bottom: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  color: rgba(61, 43, 31, 0.3);
+  letter-spacing: 0.1em;
+  z-index: 100;
+  transition: opacity 0.5s;
+}
+
+.slide-cover ~ .keyboard-hint,
+.slide-closing ~ .keyboard-hint {
+  color: rgba(255,255,255,0.2);
+}
+
+/* ======================== ANIMATIONS ======================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ======================== RESPONSIVE ======================== */
+@media (max-width: 900px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .components-grid { grid-template-columns: repeat(2, 1fr); }
+  .practice-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .metaphor-columns { grid-template-columns: 1fr; }
+  .metaphor-vs { display: none; }
+  .transform-pair { grid-template-columns: 1fr; gap: 0.5rem; }
+  .phrase-before { text-align: left; }
+  .transform-arrow { transform: rotate(90deg); }
+  .closing-takeaways { flex-direction: column; align-items: center; gap: 1.5rem; }
+  .slide { padding: 2rem 1.5rem; }
+}
+
+@media (max-width: 600px) {
+  .components-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<div class="presentation" id="presentation">
+
+  <!-- ====== SLIDE 0: COVER ====== -->
+  <div class="slide slide-cover active" data-index="0">
+    <div class="cover-decoration"></div>
+    <div class="cover-decoration"></div>
+    <div class="cover-decoration"></div>
+    <div class="cover-content">
+      <p class="cover-eyebrow">Una guia para conectar desde el corazon</p>
+      <h1 class="cover-title">Comunicacion<br><em>No Violenta</em></h1>
+      <p class="cover-subtitle">Descubre el lenguaje que transforma conflictos en conexion, basado en la obra de Marshall B. Rosenberg.</p>
+      <button class="cover-start" onclick="goToSlide(1)">
+        Comenzar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 1: QUE ES CNV ====== -->
+  <div class="slide slide-intro" data-index="1">
+    <div class="slide-inner">
+      <div class="intro-grid">
+        <div class="intro-left">
+          <div class="section-number">01</div>
+          <h2>¿Que es la <em>Comunicacion No Violenta</em>?</h2>
+        </div>
+        <div class="intro-right">
+          <div class="quote-block">
+            <p>«La CNV nos ayuda a conectar con nosotros mismos y con los demas de una forma que permite que aflore nuestra compasion natural.»</p>
+            <cite>— Marshall B. Rosenberg</cite>
+          </div>
+          <p class="body-text">
+            La Comunicacion No Violenta (CNV) es un modelo de comunicacion desarrollado por el psicologo Marshall Rosenberg en los anos 60. Se basa en la idea de que todos los seres humanos tenemos la capacidad de ser compasivos, y que recurrimos a la violencia (verbal o fisica) cuando no encontramos estrategias mas eficaces para satisfacer nuestras necesidades.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 2: LOS 4 COMPONENTES ====== -->
+  <div class="slide slide-components" data-index="2">
+    <div class="slide-inner">
+      <div class="components-header">
+        <span class="section-tag">El Proceso</span>
+        <h2>Los cuatro componentes de la CNV</h2>
+      </div>
+      <div class="components-grid">
+
+        <div class="component-card" onclick="toggleCard(this)">
+          <span class="card-icon">👁️</span>
+          <span class="card-step">01</span>
+          <h3 class="card-title">Observacion</h3>
+          <p class="card-summary">Describir los hechos concretos sin evaluar ni juzgar. Separar lo que vemos de lo que interpretamos.</p>
+          <div class="card-detail">
+            <div class="card-detail-inner">
+              <div class="card-example">
+                <p class="label">Ejemplo</p>
+                <p class="wrong">«Siempre llegas tarde»</p>
+                <p class="right">«Has llegado 20 minutos despues de la hora acordada»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-card" onclick="toggleCard(this)">
+          <span class="card-icon">💙</span>
+          <span class="card-step">02</span>
+          <h3 class="card-title">Sentimiento</h3>
+          <p class="card-summary">Identificar y expresar lo que sentimos en relacion con lo que observamos. Emociones autenticas, no pensamientos disfrazados.</p>
+          <div class="card-detail">
+            <div class="card-detail-inner">
+              <div class="card-example">
+                <p class="label">Ejemplo</p>
+                <p class="wrong">«Me siento ignorado» (juicio encubierto)</p>
+                <p class="right">«Me siento triste y frustrado»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-card" onclick="toggleCard(this)">
+          <span class="card-icon">🌱</span>
+          <span class="card-step">03</span>
+          <h3 class="card-title">Necesidad</h3>
+          <p class="card-summary">Reconocer las necesidades humanas universales que estan detras de nuestros sentimientos.</p>
+          <div class="card-detail">
+            <div class="card-detail-inner">
+              <div class="card-example">
+                <p class="label">Ejemplo</p>
+                <p class="wrong">«Necesito que me hagas caso»</p>
+                <p class="right">«Necesito sentirme considerado y que mi tiempo sea valorado»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-card" onclick="toggleCard(this)">
+          <span class="card-icon">🤲</span>
+          <span class="card-step">04</span>
+          <h3 class="card-title">Peticion</h3>
+          <p class="card-summary">Hacer peticiones claras, concretas y realizables. No exigencias, sino invitaciones sinceras.</p>
+          <div class="card-detail">
+            <div class="card-detail-inner">
+              <div class="card-example">
+                <p class="label">Ejemplo</p>
+                <p class="wrong">«Deja de ser tan desconsiderado»</p>
+                <p class="right">«¿Podrias avisarme si vas a llegar mas tarde de lo previsto?»</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 3: PRACTICA INTERACTIVA ====== -->
+  <div class="slide slide-practice" data-index="3">
+    <div class="slide-inner">
+      <div class="practice-layout">
+        <div class="practice-left">
+          <h2>Practica <em>interactiva</em></h2>
+          <p class="practice-desc">Aplica los cuatro pasos de la CNV a una situacion cotidiana. Pulsa cada paso para revelar una posible respuesta.</p>
+          <div class="practice-scenario" id="scenarioBlock">
+            <p class="scenario-label">Situacion</p>
+            <p class="scenario-text" id="scenarioText">Tu companero de trabajo interrumpe tus presentaciones frecuentemente.</p>
+          </div>
+        </div>
+        <div class="practice-right">
+          <div class="practice-steps" id="practiceSteps">
+            <div class="practice-step" onclick="revealStep(this)" data-answer="En las tres ultimas reuniones, has hablado mientras yo estaba presentando mis diapositivas.">
+              <span class="step-num">1</span>
+              <div class="step-content">
+                <h4>Observacion</h4>
+                <p class="step-hint">Pulsa para revelar</p>
+                <p class="step-answer">En las tres ultimas reuniones, has hablado mientras yo estaba presentando mis diapositivas.</p>
+              </div>
+            </div>
+            <div class="practice-step" onclick="revealStep(this)" data-answer="Cuando eso ocurre, me siento frustrado e inseguro.">
+              <span class="step-num">2</span>
+              <div class="step-content">
+                <h4>Sentimiento</h4>
+                <p class="step-hint">Pulsa para revelar</p>
+                <p class="step-answer">Cuando eso ocurre, me siento frustrado e inseguro.</p>
+              </div>
+            </div>
+            <div class="practice-step" onclick="revealStep(this)" data-answer="Porque necesito que se respete mi espacio para expresarme y sentir que mis ideas son valoradas.">
+              <span class="step-num">3</span>
+              <div class="step-content">
+                <h4>Necesidad</h4>
+                <p class="step-hint">Pulsa para revelar</p>
+                <p class="step-answer">Porque necesito que se respete mi espacio para expresarme y sentir que mis ideas son valoradas.</p>
+              </div>
+            </div>
+            <div class="practice-step" onclick="revealStep(this)" data-answer="¿Estarias dispuesto a esperar a que termine de exponer antes de compartir tus comentarios?">
+              <span class="step-num">4</span>
+              <div class="step-content">
+                <h4>Peticion</h4>
+                <p class="step-hint">Pulsa para revelar</p>
+                <p class="step-answer">¿Estarias dispuesto a esperar a que termine de exponer antes de compartir tus comentarios?</p>
+              </div>
+            </div>
+          </div>
+          <div class="practice-nav">
+            <button onclick="resetPractice()">Reiniciar</button>
+            <button onclick="nextScenario()">Otro escenario</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 4: CHACAL VS JIRAFA ====== -->
+  <div class="slide slide-metaphor" data-index="4">
+    <div class="slide-inner">
+      <div class="metaphor-header">
+        <span class="section-tag">La Metafora</span>
+        <h2>Lenguaje Chacal vs. Lenguaje Jirafa</h2>
+      </div>
+      <div class="metaphor-columns">
+        <div class="metaphor-col chacal-col">
+          <h3><span class="emoji">🐺</span> Chacal</h3>
+          <p class="col-subtitle">El lenguaje que desconecta</p>
+          <ul>
+            <li>Juzga y etiqueta a las personas</li>
+            <li>Hace comparaciones</li>
+            <li>Niega la responsabilidad propia</li>
+            <li>Exige en lugar de pedir</li>
+            <li>Piensa en terminos de «quien tiene razon»</li>
+          </ul>
+        </div>
+        <div class="metaphor-vs">
+          <div class="vs-badge">vs</div>
+        </div>
+        <div class="metaphor-col jirafa-col">
+          <h3><span class="emoji">🦒</span> Jirafa</h3>
+          <p class="col-subtitle">El lenguaje que conecta</p>
+          <ul>
+            <li>Observa sin juzgar</li>
+            <li>Expresa sentimientos autenticos</li>
+            <li>Asume responsabilidad de sus necesidades</li>
+            <li>Hace peticiones claras y abiertas</li>
+            <li>Busca que todos ganen</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 5: TRANSFORMACIONES ====== -->
+  <div class="slide slide-transform" data-index="5">
+    <div class="slide-inner">
+      <div class="transform-header">
+        <span class="section-tag">En la practica</span>
+        <h2>Transforma tu lenguaje</h2>
+      </div>
+      <div class="transform-pairs">
+        <div class="transform-pair">
+          <div class="phrase-before">
+            <p class="phrase-label">Chacal</p>
+            <p class="phrase-text">«Eres un desastre, nunca ordenas nada.»</p>
+          </div>
+          <div class="transform-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="phrase-after">
+            <p class="phrase-label">Jirafa</p>
+            <p class="phrase-text">«Cuando veo los platos en el fregadero, me siento agobiado porque necesito orden. ¿Podrias lavarlos despues de comer?»</p>
+          </div>
+        </div>
+        <div class="transform-pair">
+          <div class="phrase-before">
+            <p class="phrase-label">Chacal</p>
+            <p class="phrase-text">«No me escuchas nunca.»</p>
+          </div>
+          <div class="transform-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="phrase-after">
+            <p class="phrase-label">Jirafa</p>
+            <p class="phrase-text">«Cuando hablo y miras el movil, me siento triste porque necesito tu atencion. ¿Podrias dejarlo mientras conversamos?»</p>
+          </div>
+        </div>
+        <div class="transform-pair">
+          <div class="phrase-before">
+            <p class="phrase-label">Chacal</p>
+            <p class="phrase-text">«Este equipo es un inutil.»</p>
+          </div>
+          <div class="transform-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="phrase-after">
+            <p class="phrase-label">Jirafa</p>
+            <p class="phrase-text">«Noto que no hemos alcanzado los objetivos esta semana y me preocupa. Necesito colaboracion. ¿Podemos revisar juntos las prioridades?»</p>
+          </div>
+        </div>
+        <div class="transform-pair">
+          <div class="phrase-before">
+            <p class="phrase-label">Chacal</p>
+            <p class="phrase-text">«Deberias haber hecho esto antes.»</p>
+          </div>
+          <div class="transform-arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="phrase-after">
+            <p class="phrase-label">Jirafa</p>
+            <p class="phrase-text">«Me siento presionado con los plazos. Valoro mucho la puntualidad porque me da tranquilidad. ¿Podemos acordar fechas mas claras?»</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SLIDE 6: CIERRE ====== -->
+  <div class="slide slide-closing" data-index="6">
+    <div class="cover-decoration"></div>
+    <div class="cover-decoration"></div>
+    <div class="closing-content">
+      <p class="closing-quote">«Lo que quiero en la vida es compasion, un flujo entre yo y los demas basado en un dar mutuo que sale del corazon.»</p>
+      <p class="closing-author">Marshall B. Rosenberg</p>
+      <div class="closing-divider"></div>
+      <div class="closing-takeaways">
+        <div class="takeaway">
+          <div class="takeaway-icon">👁️</div>
+          <h4>Observa</h4>
+          <p>sin juzgar</p>
+        </div>
+        <div class="takeaway">
+          <div class="takeaway-icon">💙</div>
+          <h4>Siente</h4>
+          <p>con honestidad</p>
+        </div>
+        <div class="takeaway">
+          <div class="takeaway-icon">🌱</div>
+          <h4>Conecta</h4>
+          <p>con tus necesidades</p>
+        </div>
+      </div>
+      <button class="closing-restart" onclick="goToSlide(0)">
+        Volver al inicio
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAVIGATION BAR -->
+<nav class="nav-bar" id="navBar">
+  <button class="nav-btn" id="prevBtn" onclick="prevSlide()" disabled>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  </button>
+  <div class="nav-dots" id="navDots"></div>
+  <span class="nav-counter" id="navCounter">1 / 7</span>
+  <button class="nav-btn" id="nextBtn" onclick="nextSlide()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+</nav>
+
+<p class="keyboard-hint">Usa las flechas ← → o desliza para navegar</p>
+
+<script>
+// ======================== STATE ========================
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+const progressBar = document.getElementById('progressBar');
+const navDots = document.getElementById('navDots');
+const navCounter = document.getElementById('navCounter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+// ======================== INIT ========================
+function init() {
+  // Create nav dots
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    navDots.appendChild(dot);
+  }
+  updateNav();
+}
+
+// ======================== NAVIGATION ========================
+function goToSlide(index) {
+  if (index < 0 || index >= totalSlides || index === currentSlide) return;
+
+  slides[currentSlide].classList.remove('active');
+  currentSlide = index;
+  slides[currentSlide].classList.add('active');
+
+  updateNav();
+}
+
+function nextSlide() {
+  goToSlide(currentSlide + 1);
+}
+
+function prevSlide() {
+  goToSlide(currentSlide - 1);
+}
+
+function updateNav() {
+  // Progress bar
+  const progress = ((currentSlide) / (totalSlides - 1)) * 100;
+  progressBar.style.width = progress + '%';
+
+  // Dots
+  const dots = navDots.querySelectorAll('.nav-dot');
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentSlide);
+  });
+
+  // Counter
+  navCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+  // Buttons
+  prevBtn.disabled = currentSlide === 0;
+  nextBtn.disabled = currentSlide === totalSlides - 1;
+}
+
+// ======================== KEYBOARD ========================
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    e.preventDefault();
+    nextSlide();
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    prevSlide();
+  }
+});
+
+// ======================== TOUCH / SWIPE ========================
+let touchStartX = 0;
+let touchStartY = 0;
+
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+    if (dx < 0) nextSlide();
+    else prevSlide();
+  }
+});
+
+// ======================== COMPONENT CARDS ========================
+function toggleCard(card) {
+  const wasExpanded = card.classList.contains('expanded');
+  // Close all cards first
+  document.querySelectorAll('.component-card').forEach(c => c.classList.remove('expanded'));
+  // Toggle clicked card
+  if (!wasExpanded) card.classList.add('expanded');
+}
+
+// ======================== PRACTICE SECTION ========================
+const scenarios = [
+  {
+    text: "Tu companero de trabajo interrumpe tus presentaciones frecuentemente.",
+    steps: [
+      "En las tres ultimas reuniones, has hablado mientras yo estaba presentando mis diapositivas.",
+      "Cuando eso ocurre, me siento frustrado e inseguro.",
+      "Porque necesito que se respete mi espacio para expresarme y sentir que mis ideas son valoradas.",
+      "¿Estarias dispuesto a esperar a que termine de exponer antes de compartir tus comentarios?"
+    ]
+  },
+  {
+    text: "Tu pareja deja la ropa tirada por toda la casa.",
+    steps: [
+      "He visto camisetas y pantalones en el sofa y en el suelo del dormitorio esta manana.",
+      "Me siento abrumado y tenso cuando lo veo.",
+      "Necesito vivir en un espacio ordenado para sentirme tranquilo y a gusto en casa.",
+      "¿Podrias poner la ropa en el cesto al llegar a casa?"
+    ]
+  },
+  {
+    text: "Tu jefe te envia correos de trabajo los domingos por la noche.",
+    steps: [
+      "He recibido correos tuyos los tres ultimos domingos despues de las 21h.",
+      "Me siento ansioso y presionado al verlos.",
+      "Necesito descanso y desconexion durante el fin de semana para rendir bien entre semana.",
+      "¿Seria posible que los enviaras el lunes por la manana o los programaras para esa hora?"
+    ]
+  },
+  {
+    text: "Un amigo cancela planes en el ultimo momento repetidamente.",
+    steps: [
+      "Las tres ultimas veces que quedamos, cancelaste menos de una hora antes.",
+      "Me siento decepcionado y un poco dolido.",
+      "Necesito sentir que nuestra amistad es una prioridad y poder confiar en los planes que hacemos.",
+      "¿Podrias confirmarme la manana del dia que quedamos si sigue en pie?"
+    ]
+  }
+];
+
+let currentScenarioIndex = 0;
+
+function revealStep(el) {
+  el.classList.add('revealed');
+}
+
+function resetPractice() {
+  document.querySelectorAll('.practice-step').forEach(s => s.classList.remove('revealed'));
+}
+
+function nextScenario() {
+  currentScenarioIndex = (currentScenarioIndex + 1) % scenarios.length;
+  const scenario = scenarios[currentScenarioIndex];
+
+  document.getElementById('scenarioText').textContent = scenario.text;
+
+  const steps = document.querySelectorAll('.practice-step');
+  steps.forEach((step, i) => {
+    step.classList.remove('revealed');
+    step.querySelector('.step-answer').textContent = scenario.steps[i];
+    step.setAttribute('data-answer', scenario.steps[i]);
+  });
+}
+
+// ======================== WHEEL SCROLL THROTTLE ========================
+let wheelLocked = false;
+document.addEventListener('wheel', (e) => {
+  if (wheelLocked) return;
+  wheelLocked = true;
+
+  if (e.deltaY > 30) nextSlide();
+  else if (e.deltaY < -30) prevSlide();
+
+  setTimeout(() => { wheelLocked = false; }, 800);
+}, { passive: true });
+
+// ======================== START ========================
+init();
+</script>
+
+</body>
+</html>
